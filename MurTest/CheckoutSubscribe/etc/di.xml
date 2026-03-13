@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <type name="Magento\Checkout\Block\Checkout\LayoutProcessor">
+        <plugin name="MurTest\CheckoutSubscribe\Plugin\LayoutProcessor"
+                type="MurTest\CheckoutSubscribe\Plugin\LayoutProcessor" />
+    </type>
+    <type name="Magento\Checkout\Model\PaymentInformationManagement">
+        <plugin name="MurTest\CheckoutSubscribe\Plugin\SaveSubscribeNewsletterPlugin"
+                type="MurTest\CheckoutSubscribe\Plugin\SaveSubscribeNewsletterPlugin"/>
+    </type>
+    <type name="Magento\Checkout\Model\GuestPaymentInformationManagement">
+        <plugin name="MurTest\CheckoutSubscribe\Plugin\SaveGuestSubscribeNewsletterPlugin"
+                type="MurTest\CheckoutSubscribe\Plugin\SaveGuestSubscribeNewsletterPlugin" />
+    </type>
+</config>

@@ -1,0 +1,40 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_file.xsd">
+    <system>
+        <tab id="murtest" translate="label" sortOrder="10">
+            <label>MurTest</label>
+        </tab>
+        <section id="murtest_auto_order_cancel" translate="label" type="text" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Auto Order Cancel</label>
+            <tab>murtest</tab>
+            <resource>MurTest_AutoOrderCancel::config</resource>
+            <group id="general" translate="label" type="text" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>General Settings</label>
+                <field id="enabled" translate="label" type="select" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Enabled</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="order_statuses" translate="label" type="multiselect" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Order Statuses to Cancel</label>
+                    <source_model>Magento\Sales\Model\Config\Source\Order\Status</source_model>
+                    <comment>Orders with these statuses will be automatically canceled.</comment>
+                </field>
+                <field id="cancel_after_hours" translate="label" type="text" sortOrder="25" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Hours to wait before cancellation</label>
+                    <comment>Number of hours an order should exist with selected status before being cancelled.</comment>
+                    <validate>required-entry validate-digits validate-zero-or-greater</validate>
+                </field>
+                <field id="start_date" translate="label" type="text" sortOrder="25" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Start date</label>
+                    <comment>Use Y-m-d.</comment>
+                </field>
+                <field id="cron_schedule" translate="label" type="text" sortOrder="30" showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Cron Schedule</label>
+                    <comment>Expression for cron (e.g., 0 * * * * for every hour)</comment>
+                    <validate>required-entry</validate>
+                    <backend_model>MurTest\AutoOrderCancel\Model\Config\Backend\CronSchedule</backend_model>
+                </field>
+            </group>
+        </section>
+    </system>
+</config>

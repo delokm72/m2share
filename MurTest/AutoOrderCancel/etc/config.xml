@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:Config/etc/config.xsd">
+    <default>
+        <MurTest_auto_order_cancel>
+            <general>
+                <enabled>0</enabled>
+                <order_statuses>pending</order_statuses>
+                <cancel_after_hours>24</cancel_after_hours>
+                <cron_schedule>*/30 * * * *</cron_schedule>
+                <start_date>2026-01-01</start_date>
+            </general>
+        </MurTest_auto_order_cancel>
+    </default>
+</config>
